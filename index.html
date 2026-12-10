@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proposta Comercial — Aplicativo Convenção GDE 2027</title>
+<style>
+  :root {
+    --roxo: #5b2d8e;
+    --roxo-claro: #f3eef9;
+    --azul: #0b6fbf;
+    --verde: #2e9e44;
+    --texto: #2a2a2e;
+    --suave: #6b6b75;
+    --borda: #e4e2ea;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+    color: var(--texto);
+    background: #f6f5f9;
+    line-height: 1.55;
+  }
+  .pagina {
+    max-width: 860px;
+    margin: 32px auto;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 2px 18px rgba(40, 20, 70, .08);
+    overflow: hidden;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 28px 44px;
+    border-bottom: 1px solid var(--borda);
+  }
+  header img.gde { height: 46px; }
+  header img.dev { height: 44px; }
+  .capa {
+    background: linear-gradient(120deg, var(--roxo), #3d1a63);
+    color: #fff;
+    padding: 40px 44px 36px;
+  }
+  .capa small { text-transform: uppercase; letter-spacing: .14em; opacity: .8; font-size: 12px; }
+  .capa h1 { margin: 8px 0 6px; font-size: 30px; line-height: 1.2; }
+  .capa p { margin: 0; opacity: .9; }
+  .capa .meta { margin-top: 18px; font-size: 14px; opacity: .85; }
+  main { padding: 8px 44px 36px; }
+  section { padding-top: 28px; }
+  h2 {
+    font-size: 19px;
+    color: var(--roxo);
+    margin: 0 0 12px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--roxo-claro);
+  }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .card {
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+  .card h3 { margin: 0 0 8px; font-size: 15px; }
+  .card ul { margin: 0; padding-left: 18px; font-size: 14px; color: var(--suave); }
+  .destaque {
+    background: var(--roxo-claro);
+    border-left: 4px solid var(--roxo);
+    border-radius: 10px;
+    padding: 20px 22px;
+  }
+  .destaque h2 { border: 0; padding: 0; margin-bottom: 8px; }
+  .destaque p { margin: 0 0 12px; }
+  .destaque ul { margin: 0; padding-left: 20px; }
+  .destaque li { margin: 3px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--borda); }
+  th { background: #faf9fc; font-weight: 600; color: var(--suave); font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
+  td.valor, th.valor { text-align: right; white-space: nowrap; }
+  tr.desconto td { color: var(--verde); }
+  tr.total td { font-weight: 700; font-size: 17px; color: var(--roxo); border-bottom: 0; }
+  .riscado { text-decoration: line-through; color: var(--suave); font-weight: 400; font-size: 14px; margin-right: 8px; }
+  tr.evento td { background: var(--roxo-claro); font-weight: 600; color: var(--roxo); }
+  .pagamento { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .pagamento .card { text-align: center; }
+  .pagamento .pct { font-size: 13px; color: var(--suave); text-transform: uppercase; letter-spacing: .06em; }
+  .pagamento .num { font-size: 24px; font-weight: 700; color: var(--roxo); margin: 4px 0; }
+  .pagamento .quando { font-size: 14px; color: var(--suave); }
+  .manut {
+    border: 1px dashed var(--roxo);
+    border-radius: 10px;
+    padding: 18px 22px;
+  }
+  .manut .preco { font-size: 22px; font-weight: 700; color: var(--roxo); }
+  .manut .preco span { font-size: 14px; font-weight: 400; color: var(--suave); }
+  .manut ul { margin: 10px 0 0; padding-left: 20px; font-size: 14.5px; }
+  .nota { font-size: 13px; color: var(--suave); margin-top: 10px; }
+  footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 44px;
+    border-top: 1px solid var(--borda);
+    font-size: 13px;
+    color: var(--suave);
+  }
+  footer img { height: 30px; }
+  @media (max-width: 720px) {
+    header, main, footer, .capa { padding-left: 20px; padding-right: 20px; }
+    .grid3, .pagamento { grid-template-columns: 1fr; }
+    header img.gde { height: 36px; }
+    header img.dev { height: 34px; }
+  }
+  @media print {
+    body { background: #fff; }
+    .pagina { margin: 0; box-shadow: none; border-radius: 0; max-width: none; }
+    section { break-inside: avoid; }
+    .capa, .destaque, tr.evento td, th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<div class="pagina">
+
+  <header>
+    <img class="gde" src="assets/logo-gde.svg" alt="Grupo Dislub Equador">
+    <img class="dev" src="assets/logo-aslinsjr.png" alt="aslinsjr.dev">
+  </header>
+
+  <div class="capa">
+    <small>Proposta comercial</small>
+    <h1>Aplicativo da Convenção GDE 2027</h1>
+    <p>App iOS e Android, API e site com painel administrativo, prontos para a convenção de 22 a 25 de abril de 2027 e reaproveitáveis nos próximos eventos.</p>
+    <div class="meta">Emitida em 10/12/2026 · Validade: 15 dias</div>
+  </div>
+
+  <main>
+
+    <section>
+      <h2>O que será entregue</h2>
+      <div class="grid3">
+        <div class="card">
+          <h3>📱 Aplicativo iOS e Android</h3>
+          <ul>
+            <li>Cadastro com confirmação por e-mail</li>
+            <li>Feed com fotos, curtidas e comentários</li>
+            <li>Programação, palestrantes e parceiros</li>
+            <li>Sobre o evento e Como chegar</li>
+            <li>Enquetes e notificações push</li>
+            <li>Perfil e modo administrador</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>🌐 Site</h3>
+          <ul>
+            <li>Landing page de divulgação</li>
+            <li>Versão web do app para quem não instalar</li>
+            <li>Painel administrativo: conteúdos, moderação, notificações agendadas, enquetes e dashboard</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>⚙️ API</h3>
+          <ul>
+            <li>Servidor central do app e do site</li>
+            <li>Controle de acesso por perfil</li>
+            <li>Upload e otimização de imagens</li>
+            <li>Envio de e-mails e de push</li>
+            <li>Estrutura por evento, pronta para as próximas edições</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="destaque">
+        <h2>Infraestrutura própria: menos custo recorrente para o GDE</h2>
+        <p>Toda a plataforma roda na <strong>minha infraestrutura</strong>, já em operação. Assim, o GDE não precisa contratar nem manter serviços de nuvem:</p>
+        <ul>
+          <li><strong>Servidor, banco de dados e armazenamento de imagens</strong> na minha VPS, sem mensalidade de nuvem para o GDE</li>
+          <li><strong>Site</strong> hospedado na Vercel, sem custo de hospedagem para o GDE</li>
+          <li><strong>Publicação nas lojas</strong> pelas minhas contas Apple e Google, sem as anuidades de desenvolvedor (Apple: US$ 99/ano; Google: US$ 25)</li>
+          <li><strong>Notificações push e e-mails</strong> pelos meus serviços, sem contratação extra</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Cronograma</h2>
+      <table>
+        <thead><tr><th>Período</th><th>Etapa</th></tr></thead>
+        <tbody>
+          <tr><td>14/12 a 18/12</td><td>Kickoff e validação do escopo</td></tr>
+          <tr><td>21/12 a 15/01</td><td>Infraestrutura e API</td></tr>
+          <tr><td>18/01 a 19/02</td><td>Desenvolvimento do aplicativo</td></tr>
+          <tr><td>22/02 a 12/03</td><td>Site, painel administrativo, notificações e enquetes</td></tr>
+          <tr><td>15/03 a 26/03</td><td>Testes e homologação com a equipe GDE</td></tr>
+          <tr><td>29/03 a 05/04</td><td>Publicação na App Store e no Google Play</td></tr>
+          <tr><td>05/04 a 16/04</td><td>Carga de conteúdo, ajustes finais e divulgação</td></tr>
+          <tr class="evento"><td>22/04 a 25/04</td><td>Convenção GDE 2027, com suporte durante todo o evento</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Investimento</h2>
+      <table>
+        <thead><tr><th>Item</th><th class="valor">Valor</th></tr></thead>
+        <tbody>
+          <tr><td>API</td><td class="valor">R$ 1.500,00</td></tr>
+          <tr><td>Site: landing, versão web do app e painel administrativo</td><td class="valor">R$ 1.500,00</td></tr>
+          <tr><td>Aplicativos iOS e Android</td><td class="valor">R$ 1.500,00</td></tr>
+          <tr class="desconto"><td>Desconto de 15%</td><td class="valor">− R$ 675,00</td></tr>
+          <tr class="total"><td>Total</td><td class="valor"><span class="riscado">R$ 4.500,00</span>R$ 3.825,00</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Condições de pagamento</h2>
+      <div class="pagamento">
+        <div class="card">
+          <div class="pct">50% na contratação</div>
+          <div class="num">R$ 1.912,50</div>
+          <div class="quando">Na aprovação da proposta</div>
+        </div>
+        <div class="card">
+          <div class="pct">50% na entrega</div>
+          <div class="num">R$ 1.912,50</div>
+          <div class="quando">Apps publicados e plataforma no ar</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Manutenção para novos eventos (opcional)</h2>
+      <div class="manut">
+        <div class="preco">R$ 300,00 <span>/ mês, somente durante o período de cada novo evento</span></div>
+        <ul>
+          <li>Cobrada <strong>apenas nos meses de preparação e realização</strong> de um novo evento. Entre eventos, não há mensalidade.</li>
+          <li>Inclui a preparação da plataforma para a nova edição, atualização dos apps nas lojas, ajustes, hospedagem, monitoramento e suporte durante o evento.</li>
+          <li>Para a Convenção 2027, o suporte durante o evento já está incluído neste projeto.</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <span>Proposta válida por 15 dias a partir da emissão.</span>
+    <img src="assets/logo-aslinsjr.png" alt="aslinsjr.dev">
+  </footer>
+
+</div>
+</body>
+</html>
